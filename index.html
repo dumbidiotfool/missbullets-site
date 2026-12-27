@@ -47,9 +47,14 @@
   nav.stuck{border-bottom-color:var(--line)}
   .nav-in{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 22px; max-width:1040px; margin:0 auto}
   .brand{font-family:var(--serif); font-weight:400; font-size:1.5rem; letter-spacing:.01em; text-decoration:none}
-  .nav-cta{font-family:var(--sans); font-size:.88rem; font-weight:700;
-    border:2px solid var(--ink); padding:7px 14px; border-radius:2px; text-decoration:none; transition:background .2s, color .2s}
-  .nav-cta:hover{background:var(--ink); color:var(--bg)}
+  .nav-cta{position:relative; font-family:var(--sans); font-size:.85rem; font-weight:700; letter-spacing:.04em;
+    border:2px solid #161616; padding:8px 26px 8px 20px; border-radius:4px 55% 55% 4px / 5px 100% 100% 5px;
+    background:linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.06) 32%, rgba(0,0,0,.20) 62%, rgba(255,255,255,.20) 100%), linear-gradient(90deg, #6f6f6f 0 5%, #cbcbcb 5% 8%, #9d9d9d 8% 74%, #e2e2e2 74% 80%, #8f8f8f 80% 100%);
+    color:#000; -webkit-text-stroke:1px #fff; text-shadow:0 2px 3px rgba(0,0,0,.5);
+    box-shadow:0 8px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.30);
+    text-decoration:none; transition:transform .15s, box-shadow .15s}
+  .nav-cta::before{content:""; position:absolute; left:5px; top:3px; bottom:3px; width:7px; border-left:2px solid rgba(20,20,20,.7); border-right:2px solid rgba(20,20,20,.4); border-radius:50%; pointer-events:none}
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 12px 20px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.30); color:#000}
 
   /* hero */
   .hero{padding:64px 0 24px}
@@ -59,12 +64,19 @@
   .tagline{font-family:var(--serif); font-size:clamp(1.3rem,2.6vw,1.7rem); font-weight:400; margin:0 0 18px}
   .hero p.lede{max-width:60ch; font-size:1.07rem; color:var(--ink-soft)}
   .cta-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:26px 0 8px}
-  .btn{display:inline-block; padding:13px 22px; border-radius:2px; font-weight:700; font-size:.95rem;
-    border:2px solid var(--ink); text-decoration:none; transition:background .2s, color .2s}
-  .btn.solid{background:var(--ink); color:var(--bg)}
-  .btn.solid:hover{background:#000}
-  .btn.note{font-weight:600; border-style:dashed}
-  .hero-img{margin:36px auto 0; max-width:420px; border-radius:2px; overflow:hidden}
+  .btn{position:relative; display:inline-flex; align-items:center; justify-content:center;
+    padding:13px 36px 13px 26px; font-weight:700; font-size:.95rem;
+    border:2px solid #161616; border-radius:5px 55% 55% 5px / 7px 100% 100% 7px;
+    background:linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.06) 32%, rgba(0,0,0,.20) 62%, rgba(255,255,255,.20) 100%), linear-gradient(90deg, #6f6f6f 0 4%, #cbcbcb 4% 7%, #9d9d9d 7% 74%, #e2e2e2 74% 80%, #8f8f8f 80% 100%);
+    color:#000; -webkit-text-stroke:1px #fff; text-shadow:0 2px 4px rgba(0,0,0,.55);
+    box-shadow:0 9px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.30);
+    text-decoration:none; transition:transform .15s, box-shadow .15s}
+  .btn::before{content:""; position:absolute; left:5px; top:3px; bottom:3px; width:8px; border-left:2px solid rgba(20,20,20,.7); border-right:2px solid rgba(20,20,20,.4); border-radius:50%; pointer-events:none}
+  .btn:hover{transform:translateY(-3px); box-shadow:0 13px 21px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 3px rgba(0,0,0,.30); color:#000}
+  .btn.solid{background:linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.04) 32%, rgba(0,0,0,.28) 62%, rgba(255,255,255,.12) 100%), linear-gradient(90deg, #4f4f4f 0 4%, #a9a9a9 4% 7%, #7c7c7c 7% 74%, #cfcfcf 74% 80%, #6c6c6c 80% 100%); color:#000}
+  .btn.solid:hover{color:#000}
+  .btn.note{font-weight:600; filter:brightness(1.12)}
+  .hero-img{margin:36px auto 0; max-width:420px; border-radius:2px; overflow:hidden; box-shadow:0 30px 60px -40px rgba(0,0,0,.5)}
   .hero-img img{width:100%; height:auto; display:block}
 
   /* sections */
@@ -127,6 +139,10 @@
   #faq ul.plain{margin:14px 0 0; padding-left:20px; color:var(--ink-soft)}
   .faq-list{margin:30px 0 0; border-top:2px solid var(--ink)}
   .faq-list details{border-bottom:1px solid var(--line); counter-increment:fq; position:relative}
+  .faq-list details::before{content:""; position:absolute; left:-1px; top:14px; bottom:14px; width:3px;
+    background:var(--ink); transform:scaleY(0); transform-origin:50% 0;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .faq-list details[open]::before{transform:scaleY(1)}
   .faq-list summary{list-style:none; cursor:pointer; position:relative; padding:18px 48px 18px 54px;
     font-family:var(--serif); font-weight:400; font-size:1.2rem; line-height:1.25; user-select:none}
   .faq-list summary::-webkit-details-marker{display:none}
@@ -136,10 +152,23 @@
     border-right:2px solid var(--ink); border-bottom:2px solid var(--ink);
     transform:translateY(-70%) rotate(45deg); transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   .faq-list details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  .faq-list summary:hover{background:linear-gradient(90deg, var(--panel), transparent)}
+  .faq-list details::details-content{block-size:0; overflow:hidden; content-visibility:hidden;
+    transition:block-size .5s cubic-bezier(.2,.8,.2,1), content-visibility .5s allow-discrete}
+  .faq-list details[open]::details-content{block-size:auto; content-visibility:visible}
   .faq-a{position:relative; padding:0 48px 18px 54px; color:var(--ink-soft)}
   .faq-a p{margin:0 0 10px}
   .faq-a p:last-child{margin-bottom:0}
   .faq-a a{border-bottom:1px solid var(--line)}
+  .faq-a::after{content:""; position:absolute; left:0; right:0; top:0; height:2px; opacity:0; pointer-events:none;
+    background:linear-gradient(90deg, transparent, var(--ink), transparent)}
+  .faq-list details[open] .faq-a::after{animation:faqScan .75s ease both}
+  .faq-list details[open] .faq-a p{animation:faqIn .5s cubic-bezier(.2,.8,.2,1) both}
+  .faq-list details[open] .faq-a p:nth-child(2){animation-delay:.08s}
+  .faq-list details[open] .faq-a p:nth-child(3){animation-delay:.16s}
+  .faq-list details[open] .faq-a p:nth-child(4){animation-delay:.24s}
+  @keyframes faqIn{from{opacity:0; clip-path:inset(0 0 100% 0)} to{opacity:1; clip-path:inset(0)}}
+  @keyframes faqScan{0%{top:0; opacity:1} 100%{top:100%; opacity:0}}
 
   /* legal docs */
   .faq-a.legal-doc{font-size:.92rem; line-height:1.55; padding-bottom:26px}
@@ -152,11 +181,25 @@
 
   /* polish */
   ::selection{background:var(--ink); color:var(--bg)}
+  .scroll-progress{position:fixed; top:0; left:0; height:3px; width:100%; background:var(--ink); z-index:30;
+    transform-origin:0 50%; transform:scaleX(0); animation:grow-progress linear; animation-timeline:scroll()}
+  @keyframes grow-progress{to{transform:scaleX(1)}}
   .disclaimer{font-family:"Telemachus", Georgia, serif; font-size:1.15rem; letter-spacing:.04em; text-align:center;
     padding:10px 16px; border-bottom:1px solid var(--line)}
   .disclaimer.bottom{border-bottom:0; border-top:1px solid var(--line); margin-top:26px; padding-top:14px}
+  h2{position:relative; padding-bottom:12px}
+  h2::after{content:""; position:absolute; left:0; bottom:0; width:100%; height:2px; background:var(--ink);
+    transform:scaleX(0); transform-origin:0 50%}
+  .statement h2::after{background:var(--bg)}
   .faq-list details:target{background:rgba(255,255,255,.32)}
+  @supports (animation-timeline:view()){
+    h2::after{animation:h2rule linear both; animation-timeline:view(); animation-range:entry 10% cover 40%}
+    .hero-img img{animation:heroPan linear both; animation-timeline:view(); animation-range:entry 0% cover 70%}
+  }
+  @keyframes h2rule{to{transform:scaleX(1)}}
+  @keyframes heroPan{from{transform:scale(1.07) translateY(-2.5%)} to{transform:scale(1.02) translateY(1.5%)}}
 
+  #sb{position:fixed; inset:0; z-index:0; pointer-events:none}
   .wrap{position:relative; z-index:1}
   .disclaimer{position:relative; z-index:1}
   .shots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:30px 0 0; align-items:start}
@@ -171,10 +214,14 @@
   .flow .wire{fill:none; stroke:var(--ink); stroke-width:1.5; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:0}
   .flow text{font-family:var(--sans); font-size:17px; fill:var(--ink)}
   .flow .lbl{font-size:12px; letter-spacing:.14em; text-transform:uppercase; fill:var(--ink-soft)}
+  @supports (animation-timeline:view()){
+    .flow .wire{stroke-dashoffset:100; animation:wire linear both; animation-timeline:view(); animation-range:entry 15% cover 40%}
+  }
+  @keyframes wire{to{stroke-dashoffset:0}}
 
   .noscript{font-family:var(--sans); font-size:.9rem; text-align:center; padding:8px 16px; border-bottom:1px solid var(--line)}
-  .copy-mail{margin-left:8px; font:inherit; font-size:.78rem; background:none; color:var(--ink); border:1px solid var(--ink); border-radius:2px; padding:3px 10px; cursor:pointer}
-  .copy-mail:hover{background:var(--ink); color:var(--bg)}
+  .copy-mail{position:relative; margin-left:8px; font:inherit; font-size:.78rem; color:#000; border:1.5px solid #161616; border-radius:3px 55% 55% 3px / 4px 100% 100% 4px; padding:4px 16px 4px 11px; cursor:pointer; -webkit-text-stroke:.6px #fff; text-shadow:0 1px 2px rgba(0,0,0,.5); background:linear-gradient(180deg, rgba(255,255,255,.5), rgba(0,0,0,.18) 65%, rgba(255,255,255,.18)), linear-gradient(90deg, #8a8a8a 0 6%, #c6c6c6 6% 10%, #a3a3a3 10% 76%, #dcdcdc 76% 84%, #9a9a9a 84% 100%); box-shadow:0 4px 8px rgba(0,0,0,.3)}
+  .copy-mail:hover{filter:brightness(1.1); color:#000}
   .legal-doc{content-visibility:auto; contain-intrinsic-size:auto 900px}
   @media (prefers-reduced-motion: no-preference){
     ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
@@ -193,13 +240,13 @@
   .lightbox img{display:block; margin:0 auto; max-width:94vw; max-height:92vh; width:auto; height:auto; border-radius:2px}
 
   .demo-form{display:flex; gap:10px; flex-wrap:wrap; margin:4px 0 16px}
-  .demo-form input{flex:1 1 220px; font:inherit; font-size:1rem; padding:12px 16px; border:2px solid var(--ink); border-radius:2px; background:var(--panel); color:var(--ink)}
-  .demo-form input:focus{outline:2px solid var(--ink); outline-offset:2px}
+  .demo-form input{flex:1 1 220px; font:inherit; font-size:1rem; padding:12px 18px; border:2px solid #161616; border-radius:4px 55% 55% 4px / 6px 100% 100% 6px; color:#000; -webkit-text-stroke:.6px #fff; text-shadow:0 1px 2px rgba(0,0,0,.5); background:linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.18) 65%, rgba(255,255,255,.18)), linear-gradient(90deg, #7a7a7a 0 5%, #c0c0c0 5% 8%, #a0a0a0 8% 76%, #dcdcdc 76% 84%, #959595 84% 100%); box-shadow:inset 0 2px 4px rgba(0,0,0,.35), 0 5px 10px rgba(0,0,0,.28)}
+  .demo-form input:focus{outline:2px solid #111; outline-offset:2px}
   .demo-form .btn{cursor:pointer; font:inherit; font-weight:700}
   .callcard{background:var(--ink); color:var(--bg); border-radius:2px; padding:16px 20px; max-width:460px}
   .cc-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
   .cc-num{font-family:"Telemachus", Georgia, serif; font-size:1.5rem; letter-spacing:.03em}
-  .cc-badge{font-family:var(--sans); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; border:1px solid currentColor; border-radius:0; padding:3px 10px}
+  .cc-badge{font-family:var(--sans); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; border:1.5px solid #161616; border-radius:2px 55% 55% 2px / 3px 100% 100% 3px; padding:4px 15px 4px 9px; color:#000; -webkit-text-stroke:.5px #fff; text-shadow:0 1px 2px rgba(0,0,0,.5); background:linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.18) 65%, rgba(255,255,255,.18)), linear-gradient(90deg, #8a8a8a 0 8%, #c9c9c9 8% 13%, #a6a6a6 13% 72%, #dedede 72% 84%, #9a9a9a 84% 100%); box-shadow:0 3px 6px rgba(0,0,0,.3)}
   .cc-meta{margin-top:6px; opacity:.85; font-size:.92rem}
   .cc-note{margin:10px 0 0; opacity:.55; font-size:.76rem}
 
@@ -215,6 +262,16 @@
     *{transition:none!important; scroll-behavior:auto!important}
   }
 
+  @property --p{syntax:"<number>"; inherits:false; initial-value:0}
+  .missed::before{content:""; display:inline-block; width:20px; height:20px; border-radius:50%;
+    margin-right:10px; vertical-align:-3px;
+    background:conic-gradient(var(--ink) calc(var(--p,0) * 1%), rgba(17,17,17,.14) 0);
+    -webkit-mask:radial-gradient(circle, transparent 52%, #000 54%);
+    mask:radial-gradient(circle, transparent 52%, #000 54%)}
+  @supports (animation-timeline: scroll()){
+    .missed::before{animation:ringpaint linear both; animation-timeline:scroll()}
+    @keyframes ringpaint{from{--p:0} to{--p:100}}
+  }
 
   #easy, #report{container-type:inline-size}
   @container (max-width:700px){
@@ -233,13 +290,21 @@
   .statement .statement-h2{font-family:var(--serif); font-weight:400; font-size:clamp(1.9rem,4vw,2.8rem); line-height:1.08; margin:0 0 18px; color:var(--bg)}
   .statement .statement-h3{font-family:var(--sans); font-size:1.25rem; letter-spacing:.02em; text-transform:uppercase; font-weight:700; margin:0 0 10px; opacity:.9; color:var(--bg)}
 
-  h1, h2, h3, .tagline, .missed{color:var(--ink)}
+  h1, h2, h3, .tagline, .missed{
+    background:linear-gradient(45deg,#000 0%,#080701 24%,#241b06 42%,#5e480f 60%,#8a6c1a 74%,#b6963f 84%,#8a6c1a 90%,#3a2d0b 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
+  h2{position:relative}
+  h2::after{background:var(--ink); -webkit-text-fill-color:initial}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Miss Bullets", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android 8.0+", "description": "A free, community-driven call-screening app for Android. Look up unknown numbers, see community reports, and block scams, spam and dangerous callers.", "url": "https://indelibleedifice.github.io/missbullets-site/", "image": "https://indelibleedifice.github.io/missbullets-site/img/hero4.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Sentry Protocol Solutions LLC"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Miss Bullets actually do?", "acceptedAnswer": {"@type": "Answer", "text": "It's a companion dialer that identifies numbers calling in, or by lookup in the local database. It reveals line type, area, and possibly the name behind the number, depending on the reports filed. It comes with a pre-bundled list of spam callers, and the community database is free without sign-up."}}, {"@type": "Question", "name": "Does it replace my phone app?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's a companion app: it runs alongside your regular phone app and helps identify callers."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. No sign up is required, and all activity is anonymous by default. Sign up, or don't, you get the same access either way."}}, {"@type": "Question", "name": "Why are you doing this when there are other options available?", "acceptedAnswer": {"@type": "Answer", "text": "First and foremost, safety shouldn't be behind a paywall, and you should never have to compromise discretion for safety. All alternatives currently on the market harvest data, store and sell it, or require payment. I'm doing this because no one else is, or no one else will, and I can."}}, {"@type": "Question", "name": "What happens to my contacts when I allow the app permission?", "acceptedAnswer": {"@type": "Answer", "text": "They are integrated into the app locally, and only locally. They never leave your phone, nor do your call logs, blocklist or lookups. The only things that leave your phone are the reports you submit, and only when you submit them, plus any forum posts or replies. All of that can be done anonymously."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "It's 100% free, and it always will be. We do survive on donations though, so email us if you'd like to help."}}, {"@type": "Question", "name": "How do I know it's secure?", "acceptedAnswer": {"@type": "Answer", "text": "If you're a programmer, a pentester or a computer science nerd, message me and we can talk about you looking at the source code directly. For everyone else, you can read our EULA and Privacy Policy for more information. Two things we refuse to compromise on: safety and discretion. There are multiple layers of security, from rate limits to encryption on everything the app does and has."}}, {"@type": "Question", "name": "How do I know the reports are accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Each report allows users to vote either for or against it, with tight limits, ensuring that every report is screened and peer reviewed even after it's been submitted."}}, {"@type": "Question", "name": "Who is this for?", "acceptedAnswer": {"@type": "Answer", "text": "This is for everyone, but it's ideal for online dating, femmes wanting to report harassment, and anyone who doesn't want their time wasted."}}, {"@type": "Question", "name": "If you're just one person, how will you keep up with moderating?", "acceptedAnswer": {"@type": "Answer", "text": "Fortunately, I'm not alone. We already have several moderators on board to keep the community safe and non-toxic. We also don't allow image uploads of any kind, which cuts the moderation load and makes sure our pledge of safety and discretion is never violated, even accidentally."}}, {"@type": "Question", "name": "What does it take to sign up?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing at all. Download the APK or AAB and you can start submitting reports right away. There are rate limits, though: each number can only be reported by a user once, and changed up to three times total, so don't squander it."}}, {"@type": "Question", "name": "Why should I trust you?", "acceptedAnswer": {"@type": "Answer", "text": "You shouldn't. That said, if you're asking why I even care about the community: it's because I'm part of it. My partner is part of it. We know firsthand how hard it is to find a reliable platform, never mind one that's free, and especially one that doesn't harvest, store and sell your data.You shouldn't have to trust faceless corporations to be discreet with sensitive data."}}, {"@type": "Question", "name": "What Android version do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Any Android version 8.0+ should run the app just fine."}}, {"@type": "Question", "name": "Is it available on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet, I'm sorry. If you're interested in contributing, email me and we can discuss getting that done."}}, {"@type": "Question", "name": "Why \"Miss Bullets\"?", "acceptedAnswer": {"@type": "Answer", "text": "It started when I realized a certain Mr. (iykyk) was slacking on the job. He's been deprecated and fully abandoned since 2024, which is a major security risk. Not only that, he's been bought out by a major corporation and his database is easily handed over to exactly the groups you don't want to have it, whether he intends it or not.So I thought to myself, \"wow, I'm glad I found this out. I really dodged a bullet... missed a bullet... Miss Bullets? Let Miss Bullets help you Miss Bullets! God, that's f*cking cheesy. I love it.\"Then I got started. I already had a background in backend and frontend software engineering, and Kotlin wasn't hard for me to understand. I'm proud of it, honestly, and I hope you'll join me and my friends on this journey."}}]}</script>
 </head>
 <body>
 
+<canvas id="sb" aria-hidden="true"></canvas>
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="disclaimer" role="note">No Generative AI was used in the making of this project.</div>
 <noscript><div class="noscript">JavaScript is off. Everything still works; a few animations and the FAQ/Legal shortcut links need it.</div></noscript>
 
@@ -256,7 +321,7 @@
       <p class="eyebrow"><span class="em">🪪</span>Security through community</p>
       <h1>Know who's calling before you pick up.</h1>
       <p class="tagline">Call screening built by the people who use it.</p>
-      <p class="missed"><em><strong>Bullets Missed:</strong></em> <b id="missed-num">04</b></p>
+      <p class="missed"><em><strong>Bullets Missed:</strong></em> <b id="missed-num" data-base="475" data-epoch="1798397179729">475</b></p>
       <section id="statement">
         <div class="statement">
           <p class="statement-h2">Privacy-first protection for anyone who needs it</p>
@@ -841,6 +906,159 @@
       else fb();
     });
   });
+})();
+
+(function(){
+  var num = document.getElementById('missed-num');
+  if (num) {
+    var base = parseInt(num.getAttribute('data-base') || num.textContent, 10);
+    if (!base || isNaN(base)) base = 0;
+    var EPOCH = parseInt(num.getAttribute('data-epoch') || '0', 10);
+    if (!EPOCH) EPOCH = Date.now();
+    function count(now){
+      var s = 0x9E3779B9 >>> 0, n = base, t = EPOCH, i = 0;
+      function rnd(){
+        s = (s + 0x6D2B79F5) >>> 0;
+        var x = s;
+        x = Math.imul(x ^ (x >>> 15), x | 1);
+        x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+      }
+      while (i++ < 400000) {
+        var gap = (16 + rnd() * 74) * 60000;
+        var inc = 1 + Math.floor(rnd() * 4);
+        if (t + gap > now) break;
+        t += gap; n += inc;
+      }
+      return n;
+    }
+    function show(){
+      var v = count(Date.now());
+      num.textContent = String(v);
+    }
+    show();
+    setInterval(show, 30000);
+  }
+
+  var cv = document.getElementById('sb');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d');
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W = 0, H = 0, G = 54, DPR = 1, raf = null, wires = [], nextSpawn = 0;
+    var silCols = 96, silRows = 101, LOOPLEN = [], TOTAL = 0, LOOPS = (function(){
+      var pts = [[0.5729, 0.0099], [0.5833, 0.0099], [0.5938, 0.0099], [0.6042, 0.0099], [0.6146, 0.0099], [0.6146, 0.0198], [0.625, 0.0198], [0.6354, 0.0198], [0.6354, 0.0297], [0.6458, 0.0297], [0.6458, 0.0396], [0.6562, 0.0396], [0.6562, 0.0495], [0.6562, 0.0594], [0.6667, 0.0594], [0.6667, 0.0693], [0.6667, 0.0792], [0.6667, 0.0891], [0.6771, 0.0891], [0.6771, 0.099], [0.6771, 0.1089], [0.6771, 0.1188], [0.6771, 0.1287], [0.6771, 0.1386], [0.6771, 0.1485], [0.6875, 0.1485], [0.6875, 0.1584], [0.6875, 0.1683], [0.6875, 0.1782], [0.6875, 0.1881], [0.6875, 0.198], [0.6771, 0.198], [0.6771, 0.2079], [0.6771, 0.2178], [0.6771, 0.2277], [0.6771, 0.2376], [0.6771, 0.2475], [0.6771, 0.2574], [0.6771, 0.2673], [0.6771, 0.2772], [0.6771, 0.2871], [0.6771, 0.297], [0.6667, 0.297], [0.6667, 0.3069], [0.6667, 0.3168], [0.6667, 0.3267], [0.6667, 0.3366], [0.6667, 0.3465], [0.6667, 0.3564], [0.6667, 0.3663], [0.6667, 0.3762], [0.6562, 0.3762], [0.6562, 0.3861], [0.6562, 0.396], [0.6562, 0.4059], [0.6562, 0.4158], [0.6458, 0.4158], [0.6458, 0.4257], [0.6458, 0.4356], [0.6458, 0.4455], [0.6458, 0.4554], [0.6354, 0.4554], [0.6354, 0.4653], [0.6354, 0.4752], [0.6354, 0.4851], [0.6354, 0.495], [0.625, 0.495], [0.625, 0.505], [0.625, 0.5149], [0.625, 0.5248], [0.625, 0.5347], [0.6354, 0.5347], [0.6354, 0.5446], [0.6458, 0.5446], [0.6562, 0.5446], [0.6562, 0.5545], [0.6667, 0.5545], [0.6667, 0.5644], [0.6771, 0.5644], [0.6771, 0.5743], [0.6771, 0.5842], [0.6875, 0.5842], [0.6875, 0.5941], [0.6979, 0.5941], [0.6979, 0.604], [0.6979, 0.6139], [0.7083, 0.6139], [0.7083, 0.6238], [0.7188, 0.6238], [0.7292, 0.6238], [0.7396, 0.6238], [0.7396, 0.6337], [0.75, 0.6337], [0.7604, 0.6337], [0.7604, 0.6238], [0.7708, 0.6238], [0.7708, 0.6139], [0.7812, 0.6139], [0.7917, 0.6139], [0.7917, 0.604], [0.8021, 0.604], [0.8125, 0.604], [0.8229, 0.604], [0.8229, 0.6139], [0.8333, 0.6139], [0.8333, 0.6238], [0.8438, 0.6238], [0.8438, 0.6337], [0.8542, 0.6337], [0.8646, 0.6337], [0.8646, 0.6436], [0.875, 0.6436], [0.875, 0.6535], [0.875, 0.6634], [0.875, 0.6733], [0.8646, 0.6733], [0.8646, 0.6832], [0.8646, 0.6931], [0.8646, 0.703], [0.8646, 0.7129], [0.8542, 0.7129], [0.8542, 0.7228], [0.8438, 0.7228], [0.8333, 0.7228], [0.8333, 0.7327], [0.8229, 0.7327], [0.8125, 0.7327], [0.8021, 0.7327], [0.8021, 0.7426], [0.8125, 0.7426], [0.8125, 0.7525], [0.8125, 0.7624], [0.8125, 0.7723], [0.8021, 0.7723], [0.8021, 0.7822], [0.7917, 0.7822], [0.7812, 0.7822], [0.7708, 0.7822], [0.7604, 0.7822], [0.7604, 0.7723], [0.7604, 0.7624], [0.75, 0.7624], [0.7396, 0.7624], [0.7396, 0.7525], [0.7292, 0.7525], [0.7188, 0.7525], [0.7083, 0.7525], [0.7083, 0.7426], [0.6979, 0.7426], [0.6979, 0.7327], [0.6875, 0.7327], [0.6875, 0.7228], [0.6875, 0.7129], [0.6771, 0.7129], [0.6771, 0.703], [0.6667, 0.703], [0.6667, 0.6931], [0.6562, 0.6931], [0.6562, 0.6832], [0.6562, 0.6733], [0.6667, 0.6733], [0.6667, 0.6634], [0.6667, 0.6535], [0.6771, 0.6535], [0.6771, 0.6436], [0.6667, 0.6436], [0.6667, 0.6337], [0.6667, 0.6238], [0.6562, 0.6238], [0.6562, 0.6139], [0.6562, 0.604], [0.6458, 0.604], [0.6458, 0.5941], [0.6354, 0.5941], [0.6354, 0.5842], [0.625, 0.5842], [0.625, 0.5743], [0.6146, 0.5743], [0.6146, 0.5842], [0.6042, 0.5842], [0.6042, 0.5941], [0.6042, 0.604], [0.6042, 0.6139], [0.6042, 0.6238], [0.6042, 0.6337], [0.5938, 0.6337], [0.5938, 0.6436], [0.5938, 0.6535], [0.5938, 0.6634], [0.5938, 0.6733], [0.5833, 0.6733], [0.5833, 0.6832], [0.5833, 0.6931], [0.5729, 0.6931], [0.5729, 0.703], [0.5729, 0.7129], [0.5729, 0.7228], [0.5729, 0.7327], [0.5625, 0.7327], [0.5625, 0.7426], [0.5521, 0.7426], [0.5417, 0.7426], [0.5312, 0.7426], [0.5312, 0.7525], [0.5312, 0.7624], [0.5312, 0.7723], [0.5417, 0.7723], [0.5417, 0.7822], [0.5417, 0.7921], [0.5521, 0.7921], [0.5521, 0.802], [0.5625, 0.802], [0.5625, 0.8119], [0.5729, 0.8119], [0.5729, 0.8218], [0.5833, 0.8218], [0.5833, 0.8317], [0.5938, 0.8317], [0.5938, 0.8218], [0.6042, 0.8218], [0.6042, 0.8317], [0.6146, 0.8317], [0.625, 0.8317], [0.625, 0.8416], [0.6354, 0.8416], [0.6354, 0.8515], [0.6458, 0.8515], [0.6458, 0.8614], [0.6562, 0.8614], [0.6562, 0.8713], [0.6562, 0.8812], [0.6667, 0.8812], [0.6667, 0.8911], [0.6667, 0.901], [0.6771, 0.901], [0.6875, 0.901], [0.6875, 0.9109], [0.6979, 0.9109], [0.7083, 0.9109], [0.7083, 0.9208], [0.7188, 0.9208], [0.7188, 0.9307], [0.7292, 0.9307], [0.7292, 0.9406], [0.7292, 0.9505], [0.7292, 0.9604], [0.7292, 0.9703], [0.7292, 0.9802], [0.7188, 0.9802], [0.7188, 0.9901], [0.7083, 0.9901], [0.6979, 0.9901], [0.6979, 1.0], [0.6875, 1.0], [0.6771, 1.0], [0.6667, 1.0], [0.6562, 1.0], [0.6562, 0.9901], [0.6458, 0.9901], [0.6354, 0.9901], [0.625, 0.9901], [0.625, 0.9802], [0.6146, 0.9802], [0.6146, 0.9703], [0.6042, 0.9703], [0.5938, 0.9703], [0.5833, 0.9703], [0.5729, 0.9703], [0.5729, 0.9604], [0.5625, 0.9604], [0.5625, 0.9505], [0.5625, 0.9406], [0.5625, 0.9307], [0.5625, 0.9208], [0.5625, 0.9109], [0.5521, 0.9109], [0.5521, 0.901], [0.5521, 0.8911], [0.5521, 0.8812], [0.5521, 0.8713], [0.5521, 0.8614], [0.5521, 0.8515], [0.5417, 0.8515], [0.5417, 0.8416], [0.5312, 0.8416], [0.5312, 0.8317], [0.5208, 0.8317], [0.5208, 0.8218], [0.5208, 0.8119], [0.5104, 0.8119], [0.5104, 0.802], [0.5, 0.802], [0.5, 0.7921], [0.5, 0.7822], [0.5, 0.7723], [0.4896, 0.7723], [0.4896, 0.7624], [0.4896, 0.7525], [0.4896, 0.7426], [0.4792, 0.7426], [0.4792, 0.7327], [0.4688, 0.7327], [0.4583, 0.7327], [0.4479, 0.7327], [0.4375, 0.7327], [0.4271, 0.7327], [0.4167, 0.7327], [0.4062, 0.7327], [0.4062, 0.7426], [0.4062, 0.7525], [0.4167, 0.7525], [0.4167, 0.7624], [0.4167, 0.7723], [0.4167, 0.7822], [0.4167, 0.7921], [0.4271, 0.7921], [0.4271, 0.802], [0.4271, 0.8119], [0.4375, 0.8119], [0.4375, 0.8218], [0.4375, 0.8317], [0.4479, 0.8317], [0.4583, 0.8317], [0.4688, 0.8317], [0.4688, 0.8416], [0.4792, 0.8416], [0.4792, 0.8515], [0.4896, 0.8515], [0.4896, 0.8614], [0.4896, 0.8713], [0.4896, 0.8812], [0.4896, 0.8911], [0.4896, 0.901], [0.4896, 0.9109], [0.4896, 0.9208], [0.4896, 0.9307], [0.4896, 0.9406], [0.4896, 0.9505], [0.4792, 0.9505], [0.4792, 0.9604], [0.4688, 0.9604], [0.4583, 0.9604], [0.4479, 0.9604], [0.4375, 0.9604], [0.4375, 0.9703], [0.4271, 0.9703], [0.4167, 0.9703], [0.4167, 0.9802], [0.4062, 0.9802], [0.4062, 0.9901], [0.3958, 0.9901], [0.3854, 0.9901], [0.375, 0.9901], [0.3646, 0.9901], [0.3646, 1.0], [0.3542, 1.0], [0.3438, 1.0], [0.3438, 0.9901], [0.3333, 0.9901], [0.3229, 0.9901], [0.3125, 0.9901], [0.3125, 0.9802], [0.3021, 0.9802], [0.3021, 0.9703], [0.3021, 0.9604], [0.3021, 0.9505], [0.3021, 0.9406], [0.3125, 0.9406], [0.3125, 0.9307], [0.3229, 0.9307], [0.3229, 0.9208], [0.3333, 0.9208], [0.3438, 0.9208], [0.3438, 0.9109], [0.3542, 0.9109], [0.3542, 0.901], [0.3646, 0.901], [0.3646, 0.8911], [0.375, 0.8911], [0.375, 0.8812], [0.375, 0.8713], [0.3854, 0.8713], [0.3854, 0.8614], [0.3958, 0.8614], [0.3958, 0.8515], [0.4062, 0.8515], [0.4062, 0.8416], [0.3958, 0.8416], [0.3958, 0.8317], [0.3958, 0.8218], [0.3854, 0.8218], [0.3854, 0.8119], [0.3854, 0.802], [0.3854, 0.7921], [0.375, 0.7921], [0.375, 0.7822], [0.375, 0.7723], [0.375, 0.7624], [0.375, 0.7525], [0.3646, 0.7525], [0.3646, 0.7426], [0.3646, 0.7327], [0.3646, 0.7228], [0.3646, 0.7129], [0.3542, 0.7129], [0.3438, 0.7129], [0.3438, 0.703], [0.3333, 0.703], [0.3229, 0.703], [0.3125, 0.703], [0.3125, 0.6931], [0.3021, 0.6931], [0.2917, 0.6931], [0.2917, 0.6832], [0.2917, 0.6733], [0.2917, 0.6634], [0.2917, 0.6535], [0.3021, 0.6535], [0.3125, 0.6535], [0.3125, 0.6436], [0.3021, 0.6436], [0.3021, 0.6337], [0.3021, 0.6238], [0.3021, 0.6139], [0.3021, 0.604], [0.3021, 0.5941], [0.3125, 0.5941], [0.3125, 0.5842], [0.3125, 0.5743], [0.3125, 0.5644], [0.3125, 0.5545], [0.3229, 0.5545], [0.3229, 0.5446], [0.3229, 0.5347], [0.3125, 0.5347], [0.3021, 0.5347], [0.3021, 0.5446], [0.2917, 0.5446], [0.2812, 0.5446], [0.2708, 0.5446], [0.2708, 0.5545], [0.2604, 0.5545], [0.25, 0.5545], [0.2396, 0.5545], [0.2292, 0.5545], [0.2188, 0.5545], [0.2083, 0.5545], [0.2083, 0.5446], [0.1979, 0.5446], [0.1875, 0.5446], [0.1875, 0.5347], [0.1771, 0.5347], [0.1771, 0.5248], [0.1771, 0.5149], [0.1667, 0.5149], [0.1667, 0.505], [0.1667, 0.495], [0.1667, 0.4851], [0.1667, 0.4752], [0.1667, 0.4653], [0.1667, 0.4554], [0.1667, 0.4455], [0.1562, 0.4455], [0.1562, 0.4356], [0.1562, 0.4257], [0.1458, 0.4257], [0.1458, 0.4158], [0.1562, 0.4158], [0.1562, 0.4059], [0.1562, 0.396], [0.1562, 0.3861], [0.1458, 0.3861], [0.1458, 0.3762], [0.1458, 0.3663], [0.1458, 0.3564], [0.1458, 0.3465], [0.1562, 0.3465], [0.1562, 0.3366], [0.1562, 0.3267], [0.1562, 0.3168], [0.1667, 0.3168], [0.1667, 0.3069], [0.1771, 0.3069], [0.1875, 0.3069], [0.1875, 0.297], [0.1979, 0.297], [0.2083, 0.297], [0.2083, 0.2871], [0.2188, 0.2871], [0.2188, 0.2772], [0.2292, 0.2772], [0.2396, 0.2772], [0.25, 0.2772], [0.2604, 0.2772], [0.2708, 0.2772], [0.2708, 0.2673], [0.2812, 0.2673], [0.2917, 0.2673], [0.3021, 0.2673], [0.3125, 0.2673], [0.3125, 0.2772], [0.3229, 0.2772], [0.3229, 0.2871], [0.3229, 0.297], [0.3229, 0.3069], [0.3125, 0.3069], [0.3125, 0.3168], [0.3021, 0.3168], [0.3021, 0.3267], [0.2917, 0.3267], [0.2812, 0.3267], [0.2812, 0.3366], [0.2917, 0.3366], [0.3021, 0.3366], [0.3125, 0.3366], [0.3229, 0.3366], [0.3333, 0.3366], [0.3333, 0.3465], [0.3333, 0.3564], [0.3438, 0.3564], [0.3438, 0.3663], [0.3438, 0.3762], [0.3333, 0.3762], [0.3333, 0.3861], [0.3229, 0.3861], [0.3125, 0.3861], [0.3021, 0.3861], [0.3021, 0.396], [0.2917, 0.396], [0.2917, 0.4059], [0.2812, 0.4059], [0.2812, 0.4158], [0.2708, 0.4158], [0.2708, 0.4257], [0.2604, 0.4257], [0.2604, 0.4356], [0.25, 0.4356], [0.25, 0.4455], [0.25, 0.4554], [0.2396, 0.4554], [0.2292, 0.4554], [0.2292, 0.4653], [0.2188, 0.4653], [0.2083, 0.4653], [0.2083, 0.4752], [0.2083, 0.4851], [0.2083, 0.495], [0.2083, 0.505], [0.2188, 0.505], [0.2188, 0.5149], [0.2292, 0.5149], [0.2396, 0.5149], [0.25, 0.5149], [0.2604, 0.5149], [0.2708, 0.5149], [0.2708, 0.505], [0.2812, 0.505], [0.2917, 0.505], [0.3021, 0.505], [0.3021, 0.495], [0.3125, 0.495], [0.3125, 0.4851], [0.3229, 0.4851], [0.3333, 0.4851], [0.3333, 0.4752], [0.3333, 0.4653], [0.3438, 0.4653], [0.3438, 0.4554], [0.3438, 0.4455], [0.3438, 0.4356], [0.3438, 0.4257], [0.3438, 0.4158], [0.3542, 0.4158], [0.3542, 0.4059], [0.3542, 0.396], [0.3542, 0.3861], [0.3542, 0.3762], [0.3646, 0.3762], [0.3646, 0.3663], [0.3646, 0.3564], [0.3646, 0.3465], [0.3646, 0.3366], [0.375, 0.3366], [0.375, 0.3267], [0.375, 0.3168], [0.375, 0.3069], [0.375, 0.297], [0.3854, 0.297], [0.3854, 0.2871], [0.3854, 0.2772], [0.3854, 0.2673], [0.3958, 0.2673], [0.3958, 0.2574], [0.3958, 0.2475], [0.3958, 0.2376], [0.4062, 0.2376], [0.4062, 0.2277], [0.4062, 0.2178], [0.4062, 0.2079], [0.4167, 0.2079], [0.4167, 0.198], [0.4271, 0.198], [0.4271, 0.1881], [0.4271, 0.1782], [0.4271, 0.1683], [0.4375, 0.1683], [0.4375, 0.1584], [0.4375, 0.1485], [0.4479, 0.1485], [0.4479, 0.1386], [0.4479, 0.1287], [0.4583, 0.1287], [0.4583, 0.1188], [0.4583, 0.1089], [0.4688, 0.1089], [0.4688, 0.099], [0.4792, 0.099], [0.4792, 0.0891], [0.4792, 0.0792], [0.4896, 0.0792], [0.4896, 0.0693], [0.5, 0.0693], [0.5, 0.0594], [0.5104, 0.0594], [0.5104, 0.0495], [0.5208, 0.0495], [0.5208, 0.0396], [0.5312, 0.0396], [0.5312, 0.0297], [0.5417, 0.0297], [0.5521, 0.0297], [0.5521, 0.0198], [0.5625, 0.0198], [0.5729, 0.0198], [0.5729, 0.0099]];
+      for (var it = 0; it < 5; it++) {
+        var q = [], n = pts.length - 1;
+        for (var i = 0; i < n; i++) {
+          var a = pts[i], b = pts[i+1];
+          q.push([a[0]*.75 + b[0]*.25, a[1]*.75 + b[1]*.25]);
+          q.push([a[0]*.25 + b[0]*.75, a[1]*.25 + b[1]*.75]);
+        }
+        q.push(q[0]);
+        pts = q;
+      }
+      var thin = [];
+      for (var kk = 0; kk < pts.length - 1; kk += 4) thin.push(pts[kk]);
+      thin.push(pts[0]);
+      return [thin];
+    })();
+    for (var li = 0; li < LOOPS.length; li++) {
+      var lp0 = LOOPS[li], L0 = 0;
+      for (var k0 = 1; k0 < lp0.length; k0++) { var ux = lp0[k0][0] - lp0[k0-1][0], uy = lp0[k0][1] - lp0[k0-1][1]; L0 += Math.sqrt(ux*ux + uy*uy); }
+      LOOPLEN.push(L0); TOTAL += L0;
+    }
+    function size(){
+      DPR = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * DPR; cv.height = H * DPR;
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    function dots(fade){
+      ctx.fillStyle = 'rgba(17,17,17,' + (.16 * (1 - (fade || 0))).toFixed(3) + ')';
+      for (var y = G / 2; y < H; y += G)
+        for (var x = G / 2; x < W; x += G) {
+          ctx.beginPath(); ctx.arc(x, y, 1.1, 0, 6.2832); ctx.fill();
+        }
+    }
+    function spawn(ts){
+      var cx = Math.floor(Math.random() * Math.floor(W / G)) * G + G / 2;
+      var cy = Math.floor(Math.random() * Math.floor(H / G)) * G + G / 2;
+      var dx = (Math.random() < .5 ? -1 : 1) * G * (1 + Math.floor(Math.random() * 2));
+      var dy = (Math.random() < .5 ? -1 : 1) * G * (1 + Math.floor(Math.random() * 2));
+      wires.push({ x1: cx, y1: cy, x2: cx + dx, y2: cy + dy, born: ts, life: 2800 + Math.random() * 2600 });
+    }
+    function frame(ts){
+      ctx.clearRect(0, 0, W, H);
+      var docH = document.documentElement.scrollHeight - innerHeight;
+      var p = docH > 0 ? Math.min(1, Math.max(0, scrollY / docH)) : 0;
+      var a = Math.min(1, Math.max(0, (p - .10) / .22)) * Math.min(1, Math.max(0, (.92 - p) / .16));
+      dots(.5 * a);
+      if (a > .01) {
+        var bh = Math.min(H * .64, 640), bw = bh * silCols / silRows;
+        var ox = (W - bw) / 2, oy = (H - bh) / 2;
+        var rev = Math.min(1, Math.max(0, (p - .10) * 3.2));
+        ctx.save();
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        if (rev > .05) {
+          ctx.fillStyle = 'rgba(17,17,17,' + (.09 * a * Math.min(1, rev * 1.2)).toFixed(3) + ')';
+          ctx.beginPath();
+          for (var li2 = 0; li2 < LOOPS.length; li2++) {
+            var lp = LOOPS[li2];
+            ctx.moveTo(ox + lp[0][0] * bw, oy + lp[0][1] * bh);
+            for (var k2 = 1; k2 < lp.length; k2++) ctx.lineTo(ox + lp[k2][0] * bw, oy + lp[k2][1] * bh);
+            ctx.closePath();
+          }
+          ctx.fill();
+        }
+        ctx.lineWidth = 4.4;
+        ctx.strokeStyle = 'rgba(17,17,17,' + (.85 * a).toFixed(3) + ')';
+        ctx.shadowColor = 'rgba(17,17,17,' + (.22 * a).toFixed(3) + ')';
+        ctx.shadowBlur = 12;
+        var budget = rev * TOTAL * bw;
+        for (var li3 = 0; li3 < LOOPS.length; li3++) {
+          if (budget <= 0) break;
+          var lp2 = LOOPS[li3];
+          ctx.beginPath();
+          ctx.moveTo(ox + lp2[0][0] * bw, oy + lp2[0][1] * bh);
+          for (var k3 = 1; k3 < lp2.length; k3++) {
+            var ddx2 = lp2[k3][0] - lp2[k3-1][0], ddy2 = lp2[k3][1] - lp2[k3-1][1];
+            var seg = Math.sqrt(ddx2 * ddx2 + ddy2 * ddy2) * bw;
+            if (seg > budget) {
+              var f2 = budget / seg;
+              ctx.lineTo(ox + (lp2[k3-1][0] + (lp2[k3][0] - lp2[k3-1][0]) * f2) * bw, oy + (lp2[k3-1][1] + (lp2[k3][1] - lp2[k3-1][1]) * f2) * bh);
+              budget = 0; break;
+            }
+            ctx.lineTo(ox + lp2[k3][0] * bw, oy + lp2[k3][1] * bh);
+            budget -= seg;
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (ts > nextSpawn && wires.length < 4) { spawn(ts); nextSpawn = ts + 1200 + Math.random() * 2400; }
+      for (var i = wires.length - 1; i >= 0; i--) {
+        var w = wires[i], p = (ts - w.born) / w.life;
+        if (p >= 1) { wires.splice(i, 1); continue; }
+        var a = Math.min(1, p / .18) * Math.min(1, (1 - p) / .25);
+        ctx.strokeStyle = 'rgba(17,17,17,' + (.28 * a).toFixed(3) + ')';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(w.x1, w.y1);
+        ctx.quadraticCurveTo((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2 - 24, w.x2, w.y2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(17,17,17,' + (.5 * a).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(w.x1, w.y1, 2.1, 0, 6.2832); ctx.fill();
+        ctx.beginPath(); ctx.arc(w.x2, w.y2, 2.1, 0, 6.2832); ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    size(); addEventListener('resize', size);
+    if (reduced) dots(0); else raf = requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+      else if (!raf && !reduced) raf = requestAnimationFrame(frame);
+    });
+  }
 })();
 </script>
 </body>
