@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://correspondenceadg-cmyk.github.io/missbullets-site/sitemap.xml
+Sitemap: https://indelibleedifice.github.io/missbullets-site/sitemap.xml
